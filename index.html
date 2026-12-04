@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prism &amp; Pages | Vibrant Online Bookstore</title>
+  <meta name="description" content="Prism & Pages Bookstore — Discover curated fiction, tech, self-growth, and art books in a vibrant, backend-ready storefront." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-ribbon">
+    <span>🎉 Free shipping on orders over $50 + Extra 20% off with code:</span>
+    <button type="button" class="promo-pill" data-copy-code="PRISM20" title="Click to copy code">PRISM20</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon" aria-hidden="true">📖</div>
+        <div>
+          <span class="gradient-text">Prism &amp; Pages</span>
+          <span class="brand-subtitle">Colorful Worlds in Print</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="deals.html">Deals &amp; Bundles</a>
+        <a href="authors.html">Authors &amp; Club</a>
+        <a href="contact.html">Contact &amp; Orders</a>
+      </nav>
+
+      <div class="header-search">
+        <div class="search-box">
+          <input type="search" id="globalSearchInput" placeholder="Search books, authors, genres..." autocomplete="off" />
+          <button type="button" class="search-submit" id="globalSearchBtn" aria-label="Search">🔍</button>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Theme" aria-label="Toggle Theme">🌙</button>
+        <button type="button" class="btn-icon" id="wishlistBtn" title="Wishlist" aria-label="Wishlist">
+          ❤️
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+        <button type="button" class="btn-icon" id="cartBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          🛒
+          <span class="count-badge" id="cartCount">0</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="accountBtn">
+          <span>👤</span>
+          <span id="accountBtnText">Account</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">🌈 Spring Reading Festival 2026</span>
+          <h1 class="hero-title">
+            Discover a World of
+            <span class="gradient-text">Vibrant Stories</span>
+            &amp; Bright Ideas
+          </h1>
+          <p class="hero-desc">
+            Your modern multi-page bookstore for hardcover editions, eBooks, and audiobooks. Preview free sample chapters, save favorites, and check out seamlessly.
+          </p>
+          <div class="hero-cta-group">
+            <a href="catalog.html" class="btn btn-primary">Explore Full Catalog ✨</a>
+            <button type="button" class="btn btn-coral" id="heroRandomBookBtn">Surprise Me 🎲</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>12,500+</strong>
+              <span>Curated Titles</span>
+            </div>
+            <div class="stat-item">
+              <strong>48,000+</strong>
+              <span>Active Readers</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9 ★</strong>
+              <span>Reader Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-tag">🔥 Editor’s Weekly Picks</div>
+          <div class="showcase-books" id="heroShowcaseBooks"></div>
+          <div class="showcase-footer">
+            <div>
+              <strong>Curated Reading Bundles</strong>
+              <div style="font-size: 0.84rem; opacity: 0.9;">Save up to $18 when you pick a themed pack</div>
+            </div>
+            <a href="deals.html" class="btn btn-sm" style="background:#fff; color:#6C2BD9;">View Deals</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Strip -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Browse by <span class="gradient-text">Genre</span></h2>
+            <p class="section-subtitle">Click any colorful category to open filtered books in our catalog</p>
+          </div>
+          <a href="catalog.html" class="btn btn-secondary btn-sm">See All Books →</a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Top Rated Featured Picks -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Reader <span class="gradient-text">Favorites</span></h2>
+            <p class="section-subtitle">Highest-rated editions loved by our community this month</p>
+          </div>
+          <a href="catalog.html" class="btn btn-primary btn-sm">Open Full Catalog</a>
+        </div>
+        <div class="books-grid" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Quote Section -->
+    <section class="section">
+      <div class="container">
+        <div class="quotes-section">
+          <span class="badge" style="background:var(--bg-surface); color:var(--primary); margin-bottom:14px;">✨ Daily Literary Spark</span>
+          <blockquote class="quote-text" id="quoteText"></blockquote>
+          <div class="quote-author" id="quoteAuthor"></div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="nextQuoteBtn">Next Quote 🔄</button>
+            <button type="button" class="btn btn-primary btn-sm" id="copyQuoteBtn">Copy Quote 📋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:6px;">Join the Prism Book Newsletter 💌</h2>
+            <p style="opacity:0.95;">Get vibrant weekly reading lists and instant subscriber-only discounts.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required />
+            <button type="submit" class="btn" style="background:#1A1625; color:#FFFFFF;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:12px;">
+            <div class="brand-icon">📖</div>
+            <span class="gradient-text">Prism &amp; Pages</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.9rem; max-width:300px;">
+            A colorful, complete 5-page online bookstore frontend built with clean REST API scaffolding ready for your backend.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Book Catalog</a></li>
+            <li><a href="deals.html">Deals &amp; Bundles</a></li>
+            <li><a href="authors.html">Authors &amp; Club</a></li>
+            <li><a href="contact.html">Contact &amp; Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Reader Services</h4>
+          <ul>
+            <li><a href="contact.html">Track My Order</a></li>
+            <li><a href="#" id="footerOrdersLink">Order History Modal</a></li>
+            <li><a href="#" id="footerWishlistLink">Saved Wishlist</a></li>
+            <li><a href="deals.html">Promo Codes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Shipping &amp; API</h4>
+          <ul>
+            <li>💳 Cards &amp; Digital Wallets</li>
+            <li>📦 Free Shipping Over $50</li>
+            <li>🚀 Express 48h Delivery</li>
+            <li>🔌 Backend-Ready (`js/api.js`)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Prism &amp; Pages Bookstore. All rights reserved.</span>
+        <span>5-Page Frontend Architecture • Ready for Backend Integration</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

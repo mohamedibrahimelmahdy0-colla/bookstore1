@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authors &amp; Reading Club | Prism &amp; Pages Bookstore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-ribbon">
+    <span>🎉 Free shipping on orders over $50 + Extra 20% off with code:</span>
+    <button type="button" class="promo-pill" data-copy-code="PRISM20">PRISM20</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon" aria-hidden="true">📖</div>
+        <div>
+          <span class="gradient-text">Prism &amp; Pages</span>
+          <span class="brand-subtitle">Colorful Worlds in Print</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="deals.html">Deals &amp; Bundles</a>
+        <a href="authors.html" class="active">Authors &amp; Club</a>
+        <a href="contact.html">Contact &amp; Orders</a>
+      </nav>
+
+      <div class="header-search">
+        <div class="search-box">
+          <input type="search" id="globalSearchInput" placeholder="Search books, authors, genres..." autocomplete="off" />
+          <button type="button" class="search-submit" id="globalSearchBtn" aria-label="Search">🔍</button>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Theme">🌙</button>
+        <button type="button" class="btn-icon" id="wishlistBtn" title="Wishlist">
+          ❤️
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+        <button type="button" class="btn-icon" id="cartBtn" title="Shopping Cart">
+          🛒
+          <span class="count-badge" id="cartCount">0</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="accountBtn">
+          <span>👤</span>
+          <span id="accountBtnText">Account</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>✍️ Featured Authors &amp; Reading Club</h1>
+      <p>Meet the voices behind our favorite titles and join monthly live discussions with fellow book lovers.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Featured Authors Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Spotlight <span class="gradient-text">Authors</span></h2>
+            <p class="section-subtitle">Select any author card to jump straight to their books in our catalog</p>
+          </div>
+        </div>
+        <div class="authors-grid" id="authorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Quotes Carousel -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="quotes-section">
+          <span class="badge" style="background:var(--bg-surface); color:var(--primary); margin-bottom:14px;">✨ Author Quotes Wall</span>
+          <blockquote class="quote-text" id="quoteText"></blockquote>
+          <div class="quote-author" id="quoteAuthor"></div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="nextQuoteBtn">Next Quote 🔄</button>
+            <button type="button" class="btn btn-primary btn-sm" id="copyQuoteBtn">Copy Quote 📋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reading Club Signup -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="surface-card">
+            <span class="badge" style="background:var(--magenta-soft); color:var(--magenta); margin-bottom:10px;">🌟 Monthly Book Club</span>
+            <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:10px;">Join Our Colorful Reading Circle</h2>
+            <p style="color:var(--text-muted); margin-bottom:18px;">
+              Every month we vote on one vibrant pick, host an author Q&amp;A, and share printable discussion guides. Free for all Prism &amp; Pages readers!
+            </p>
+            <div style="display:grid; gap:10px;">
+              <div class="spec-box"><span>This Month’s Selection</span><strong>Cities of Salt &amp; Jasmine — Elena Vance</strong></div>
+              <div class="spec-box"><span>Next Live Meetup</span><strong>Saturday at 6:00 PM EST (Online &amp; Downtown Lounge)</strong></div>
+              <div class="spec-box"><span>Member Perk</span><strong>Automatic 15% off every monthly club pick</strong></div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-weight:900; margin-bottom:14px;">Reserve Your Club Spot</h3>
+            <form id="bookClubForm" class="form-grid">
+              <div class="form-field">
+                <label>Your Name</label>
+                <input type="text" required placeholder="Jamie Lee" />
+              </div>
+              <div class="form-field">
+                <label>Email Address</label>
+                <input type="email" id="clubEmail" required placeholder="jamie@example.com" />
+              </div>
+              <div class="form-field">
+                <label>Favorite Genre</label>
+                <select>
+                  <option>Fiction &amp; Lit</option>
+                  <option>Science &amp; Tech</option>
+                  <option>Self-Growth</option>
+                  <option>History &amp; Art</option>
+                  <option>Philosophy</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Join the Reading Club 🎉</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:12px;">
+            <div class="brand-icon">📖</div>
+            <span class="gradient-text">Prism &amp; Pages</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.9rem; max-width:300px;">
+            A colorful, complete 5-page online bookstore frontend built with clean REST API scaffolding ready for your backend.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Book Catalog</a></li>
+            <li><a href="deals.html">Deals &amp; Bundles</a></li>
+            <li><a href="authors.html">Authors &amp; Club</a></li>
+            <li><a href="contact.html">Contact &amp; Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Reader Services</h4>
+          <ul>
+            <li><a href="contact.html">Track My Order</a></li>
+            <li><a href="#" id="footerOrdersLink">Order History Modal</a></li>
+            <li><a href="#" id="footerWishlistLink">Saved Wishlist</a></li>
+            <li><a href="deals.html">Promo Codes</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Shipping &amp; API</h4>
+          <ul>
+            <li>💳 Cards &amp; Digital Wallets</li>
+            <li>📦 Free Shipping Over $50</li>
+            <li>🚀 Express 48h Delivery</li>
+            <li>🔌 Backend-Ready (`js/api.js`)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Prism &amp; Pages Bookstore. All rights reserved.</span>
+        <span>5-Page Frontend Architecture • Ready for Backend Integration</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
